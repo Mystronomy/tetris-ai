@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Tetris AI",
+  "version": "4.0.2",
+  "description": "Desktop autopilot with Jstris Versus, garbage defense, T-spins and combos. Adjustable speed and search depth for both games.",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "Tetris AI",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png" }
+  },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "background": { "service_worker": "search-worker.js" },
+  "content_scripts": [{
+    "matches": ["https://play.tetris.com/*"],
+    "js": ["settings.js", "planner.js", "vision.js", "hud.js", "pilot.js"],
+    "run_at": "document_idle"
+  }, {
+    "matches": ["https://jstris.jezevec10.com/*"],
+    "js": ["jstris-canvas.js"],
+    "run_at": "document_start",
+    "world": "MAIN"
+  }, {
+    "matches": ["https://jstris.jezevec10.com/*"],
+    "js": ["settings.js", "planner.js", "vision.js", "jstris-vision.js", "hud.js", "pilot.js"],
+    "run_at": "document_idle"
+  }]
+}
